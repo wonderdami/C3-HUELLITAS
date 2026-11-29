@@ -1,0 +1,18 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="container my-4 text-center">
+    <h2 class="fw-bold text-success mb-3">Foto Aleatoria desde API Externa</h2>
+
+    {% if error_api %}
+        <div class="alert alert-warning">{{ error_api }}</div>
+    {% elif imagen_url %}
+        <div class="card mx-auto shadow-sm" style="max-width: 420px;">
+            <img src="{{ imagen_url }}" class="card-img-top" alt="Perro desde API externa" style="height: 300px; object-fit: cover;">
+            <div class="card-body">
+                <a href="{% url 'intento_api' %}" class="btn btn-success">Obtener otra imagen</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

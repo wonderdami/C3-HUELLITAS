@@ -36,6 +36,7 @@
                         <p class="card-text mb-1 text-muted"><small>Especie: {{ mascota.especie.nombre }}</small></p>
                         <p class="card-text mb-1"><strong>Edad:</strong> {{ mascota.edad }}</p>
                         <p class="card-text mb-3"><strong>Sexo:</strong> {{ mascota.sexo }}</p>
+                        <p class="card-text mb-1"><strong>Raza:</strong> {{ mascota.raza }}</p>
                         <div class="mt-auto">
                             <a href="{% url 'detalle_mascota' mascota.id %}" class="btn btn-outline-success w-100">Ver Ficha Completa</a>
                         </div>
