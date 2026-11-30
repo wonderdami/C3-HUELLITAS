@@ -50,6 +50,9 @@
                             </form>
                         </li>
                     {% else %}
+                        <li class="nav-item me-2">
+                            <a class="nav-link text-white" href="{% url 'registro' %}">Registrarse</a>
+                        </li>
                         <li class="nav-item">
                             <a class="btn btn-outline-light btn-sm px-3" href="{% url 'login' %}">Iniciar Sesión</a>
                         </li>

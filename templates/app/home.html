@@ -8,10 +8,11 @@
             <p class="col-md-8 fs-4 mx-auto text-secondary">
                 Dándole una segunda oportunidad a perritos y gatitos rescatados en la Región de Valparaíso. Encuentra a tu compañero ideal o apóyanos en nuestra misión.
             </p>
-            <div class="mt-4">
-                <a href="{% url 'catalogo' %}" class="btn btn-success btn-lg px-4 me-md-2 shadow-sm">Ver Catálogo de Mascotas</a>
+            <div class="mt-4 d-flex justify-content-center gap-2 flex-wrap">
+                <a href="{% url 'catalogo' %}" class="btn btn-success btn-lg px-4 shadow-sm">Ver Catálogo de Mascotas</a>
                 {% if not user.is_authenticated %}
-                    <a href="{% url 'login' %}" class="btn btn-outline-success btn-lg px-4">Acceso Administrativo</a>
+                    <a href="{% url 'registro' %}" class="btn btn-outline-success btn-lg px-4">Crear Cuenta</a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg px-4">Iniciar Sesión</a>
                 {% endif %}
             </div>
         </div>

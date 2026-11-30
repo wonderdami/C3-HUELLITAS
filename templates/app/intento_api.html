@@ -1,16 +1,50 @@
 {% extends 'app/base.html' %}
 
 {% block content %}
-<div class="container my-4 text-center">
-    <h2 class="fw-bold text-success mb-3">Foto Aleatoria desde API Externa</h2>
+<div class="container my-4">
+    <h2 class="fw-bold text-success mb-3 text-center">Información de Raza desde API Externa</h2>
+
+    {% if not mascota %}
+        <form method="get" action="{% url 'intento_api' %}" class="mx-auto mb-4" style="max-width: 540px;">
+            <div class="input-group">
+                <input type="text" name="raza" value="{{ raza_consulta }}" class="form-control" placeholder="Buscar raza (ej: Maltese, Siamese)...">
+                <button type="submit" class="btn btn-success">Consultar</button>
+            </div>
+        </form>
+    {% endif %}
 
     {% if error_api %}
-        <div class="alert alert-warning">{{ error_api }}</div>
-    {% elif imagen_url %}
-        <div class="card mx-auto shadow-sm" style="max-width: 420px;">
-            <img src="{{ imagen_url }}" class="card-img-top" alt="Perro desde API externa" style="height: 300px; object-fit: cover;">
-            <div class="card-body">
-                <a href="{% url 'intento_api' %}" class="btn btn-success">Obtener otra imagen</a>
+        <div class="alert alert-warning text-center mx-auto" style="max-width: 600px;">
+            {{ error_api }}
+        </div>
+    {% elif info_raza %}
+        <div class="card mx-auto shadow-sm border-0" style="max-width: 540px;">
+            {% if imagen_url %}
+                <img src="{{ imagen_url }}" class="card-img-top" alt="{{ info_raza.nombre }}" style="height: 280px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body p-4">
+                <h4 class="card-title fw-bold text-success mb-3">{{ info_raza.nombre }}</h4>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item px-0">
+                        <strong>Temperamento:</strong> {{ info_raza.temperamento }}
+                    </li>
+                    <li class="list-group-item px-0">
+                        <strong>Esperanza de vida:</strong> {{ info_raza.esperanza_vida }}
+                    </li>
+                    <li class="list-group-item px-0">
+                        <strong>Peso / tamaño referencial:</strong> {{ info_raza.tamano_peso }}
+                    </li>
+                </ul>
+
+                {% if mascota %}
+                    <a href="{% url 'detalle_mascota' mascota.id %}" class="btn btn-outline-success w-100">
+                        Volver a {{ mascota.nombre }}
+                    </a>
+                {% else %}
+                    <a href="{% url 'catalogo' %}" class="btn btn-outline-success w-100">
+                        Volver al Catálogo
+                    </a>
+                {% endif %}
             </div>
         </div>
     {% endif %}

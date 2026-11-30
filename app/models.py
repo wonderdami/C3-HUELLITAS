@@ -1,9 +1,19 @@
-from django.db import models
 from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.db import models
+
+
+def _validar_no_vacio(valor, nombre_campo):
+    if isinstance(valor, str) and not valor.strip():
+        raise ValidationError(f"El campo {nombre_campo} no puede quedar vacío.")
+
 
 class Especie(models.Model):
     nombre = models.CharField(max_length=50, unique=True, verbose_name="Nombre Especie")
     descripcion = models.TextField(verbose_name="Descripción")
+
+    def __str__(self):
+        return self.nombre
 
 class Mascota(models.Model):
     SEXO_OPCIONES = [
@@ -17,6 +27,12 @@ class Mascota(models.Model):
     edad = models.PositiveIntegerField(verbose_name="Edad")
     imagen = models.URLField(blank=True, null=True, verbose_name="URL de la Imagen")
     especie = models.ForeignKey(Especie, on_delete=models.CASCADE, verbose_name="Especie")
+
+    def clean(self):
+        super().clean()
+        _validar_no_vacio(self.nombre, "nombre")
+        _validar_no_vacio(self.raza, "raza")
+        _validar_no_vacio(self.descripcion, "descripción")
 
     def __str__(self):
         return f"{self.nombre} ({self.raza})"

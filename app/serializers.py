@@ -25,6 +25,15 @@ class MascotaSerializer(serializers.ModelSerializer):
             "imagen",
         ]
 
+    def validate(self, attrs):
+        for campo in ("nombre", "raza", "descripcion"):
+            valor = attrs.get(campo)
+            if isinstance(valor, str) and not valor.strip():
+                raise serializers.ValidationError(
+                    {campo: "Este campo es obligatorio y no puede estar vacío."}
+                )
+        return attrs
+
 
 class FavoritoSerializer(serializers.ModelSerializer):
     class Meta:

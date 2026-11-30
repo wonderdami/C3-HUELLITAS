@@ -7,7 +7,10 @@
             <h1 class="fw-bold text-success">Gestión Interna de Mascotas</h1>
             <p class="text-muted">Panel exclusivo para administradores y personal autorizado del refugio.</p>
         </div>
-        <div class="col-md-4 text-md-end">
+        <div class="col-md-4 text-md-end d-flex gap-2 justify-content-md-end flex-wrap">
+            <a href="/admin/" class="btn btn-outline-success shadow-sm">
+                Django Admin
+            </a>
             <a href="/admin/app/mascota/add/" class="btn btn-success shadow-sm">
                 + Agregar Nueva Mascota
             </a>
@@ -35,7 +38,8 @@
                                 <td>{{ mascota.sexo }}</td>
                                 <td>{{ mascota.edad }}</td>
                                 <td class="text-end pe-4">
-                                    <a href="/admin/app/mascota/{{ mascota.id }}/change/" class="btn btn-sm btn-outline-primary">Editar en Admin</a>
+                                    <a href="/admin/app/mascota/{{ mascota.id }}/change/" class="btn btn-sm btn-outline-primary">Editar</a>
+                                    <a href="/admin/app/mascota/{{ mascota.id }}/delete/" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
                                 </td>
                             </tr>
                         {% empty %}
